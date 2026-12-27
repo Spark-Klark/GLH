@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Producers - GLH{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Our Producers</h1>
+    <div class="flex-layout">
+        {% set producers = [
+            {"name":"Green Acres Farm","location":"Bristol BS40","method":"Organic Veg","desc":"Fresh pesticide-free vegetables."},
+            {"name":"Meadow Dairy","location":"Birmingham B6","method":"Free-range Livestock","desc":"Grass-fed dairy products."},
+            {"name":"Sunny Orchards","location":"Cambridge CB1","method":"Organic Fruits","desc":"Fresh seasonal fruits."},
+            {"name":"Riverbank Honey","location":"Oxford OX1","method":"Sustainable Honey","desc":"Raw and natural honey."},
+            {"name":"Highland Bakery","location":"Edinburgh EH1","method":"Artisan Bread","desc":"Handmade breads and pastries."}
+        ] %}
+        
+        {% for p in producers %}
+        <div class="wireframe-card" style="flex:1; min-width:250px;">
+            <h3>{{ p.name }}</h3>
+            <p><strong>Location:</strong> {{ p.location }}</p>
+            <p><strong>Method:</strong> {{ p.method }}</p>
+            <p>{{ p.desc }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

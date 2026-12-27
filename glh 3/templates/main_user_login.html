@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="profile-menu-container">
+    <input type="checkbox" id="profile-toggle" class="profile-checkbox">
+
+    <label for="profile-toggle" class="profile-circle">
+        </label>
+
+    <div class="auth-dropdown">
+        {% if not g.user %}
+            <p>Welcome, Guest</p>
+            <hr>
+            <div class="auth-buttons">
+                <a href="{{ url_for('login') }}" class="btn-auth">Login</a>
+                <a href="{{ url_for('register') }}" class="btn-auth secondary">Register</a>
+            </div>
+        {% else %}
+            <p>Hello, {{ g.user['username'] }}</p>
+            <hr>
+            <a href="{{ url_for('account') }}" class="menu-link">My Account</a>
+            <a href="{{ url_for('logout') }}" class="menu-link logout">Logout</a>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Producer Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/inner_user.css') }}">
+</head>
+
+<body>
+
+<!-- Top Navbar -->
+<header class="top-nav">
+    <div class="logo-area">
+        <img src="{{ url_for('static', filename='images/glh.png') }}" class="logo">
+        <span class="logo-text">GLH Producers</span>
+    </div>
+
+    <div class="profile-circle"></div>
+</header>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h3 class="sidebar-title">Dashboard</h3>
+        <ul>
+            <li><a href="{{ url_for('product_list') }}">📦 Products</a></li>
+            <li><a href="{{ url_for('order_list') }}">🧾 Orders</a></li>
+            <li><a href="{{ url_for('logout') }}">Logout</a></li>
+        </ul>
+    </aside>
+
+    <!-- Right-Side Content -->
+    <main class="content-area">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+</div>
+
+</body>
+</html>

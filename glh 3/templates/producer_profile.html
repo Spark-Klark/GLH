@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="form-screen">
+
+    <h2 class="form-title">Producer Profile</h2>
+
+    <form method="POST" action="/register" class="glh-form">
+
+        <div class="form-row">
+            <label>Farm Name:</label>
+            <input type="text" name="farmname">
+        </div>
+
+        <div class="form-row">
+            <label>Farm Location:</label>
+            <input type="text" name="farmlocation">
+        </div>
+
+        <div class="form-row">
+            <label>Production Method:</label>
+            <input type="textarea" name="prod_method">
+        </div>
+
+        <div class="form-row">
+            <label>Description:</label>
+            <input type="textarea" name="description">
+        </div>
+
+        <button class="submit-btn" type="submit">Save</button>
+    </form>
+
+</div>
+
+{% endblock %}

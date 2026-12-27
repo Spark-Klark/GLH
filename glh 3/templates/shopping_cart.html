@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="cart-container">
+    <h1 class="cart-title">Shopping Cart</h1>
+    
+    <div class="cart-table-wrapper">
+        <!-- Header row for the table -->
+        <div class="cart-header">
+            <span>Items</span>
+            <span>Quantity</span>
+            <span>Sub Total</span>
+        </div>
+
+        <div class="cart-body">
+            <!-- Loop through all cart items -->
+            {% for item in items %}
+            <div class="cart-row">
+                <div class="cell item-name">{{ item.name }}</div>
+                <div class="cell item-qty">{{ item.qty }}</div>
+                <div class="cell item-subtotal">£{{ "%.2f"|format(item.subtotal) }}</div>
+            </div>
+            {% endfor %}
+
+            <!-- Show message if cart is empty -->
+            {% if not items %}
+            <p style="text-align: center; padding: 20px; color: white;">Your cart is empty.</p>
+            {% endif %}
+
+            <!-- Total section at the bottom -->
+            <div class="cart-total-section">
+                <span class="total-label">Total:</span>
+                <span class="total-amount">£{{ "%.2f"|format(total) }}</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Action buttons -->
+    <div style="margin-top: 20px; text-align: right;">
+        <a href="{{ url_for('product_catalog') }}" class="btn-back">Continue Shopping</a>
+        <button class="btn-olive">Checkout</button>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h1>Checkout</h1>
+    <p>Total Amount: £{{ total | round(2) }}</p>
+
+    <form method="POST">
+        <label>Delivery Type:</label>
+        <select name="delivery_type">
+            <option value="Home Delivery">Home Delivery</option>
+            <option value="Store Pickup">Store Pickup</option>
+        </select>
+        <br><br>
+        <button class="btn-primary" type="submit">Place Order</button>
+    </form>
+</div>
+{% endblock %}

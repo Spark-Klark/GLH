@@ -1,0 +1,42 @@
+{% extends "producer/producer_base.html" %}
+
+{% block content %}
+
+<div class="header-row">
+    <h2 class="page-title">Product List</h2>
+    <a href="{{ url_for('product') }}" class="add-btn">+ Add Product</a>
+</div>
+
+<div class="table-container">
+<table class="product-table">
+    <thead>
+        <tr>
+            <th>Category</th>
+            <th>Product Name</th>
+            <th>Price (£)</th>
+            <th>Quantity</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for p in products %}
+        <tr>
+            <td>{{ p.category }}</td>
+            <td>{{ p.name }}</td>
+            <td>{{ '%.2f' % p.price }}</td>
+            <td>{{ p.quantity }}</td>
+            <td>
+                <span class="status {{ p.status|lower }}">{{ p.status }}</span>
+            </td>
+            <td>
+                <button class="edit-btn">Edit</button>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+
+{% endblock %}

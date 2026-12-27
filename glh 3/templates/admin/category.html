@@ -1,0 +1,33 @@
+{% extends "admin/admin_base.html" %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <h2 class="form-title">
+        {% if category %} Edit Category {% else %} Add Category {% endif %}
+    </h2>
+
+    <form method="POST" action="/add_category" class="product-form" enctype="multipart/form-data">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Category</label>
+                <input type="text" name="categoryname" required>
+            </div>
+
+            <div class="form-group full-width">
+                <label>Description</label>
+                <textarea name="description" rows="3"></textarea>
+            </div>
+
+        </div>
+
+        <button class="submit-btn" type="submit">Save Category</button>
+
+    </form>
+
+</div>
+
+{% endblock %}

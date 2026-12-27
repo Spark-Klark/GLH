@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}Products - GLH{% endblock %}
+
+{% block content %}
+<div class="container flex-layout">
+    
+    <aside class="sidebar">
+        <h3>Filters</h3>
+        <hr>
+        <h4>Category ▼</h4>
+        <div class="btn-group" role="group" aria-label="Basic radio toggle button group">
+            <input type="radio" class="btn-check" name="btnradio" id="btnradio1" autocomplete="off" checked>
+            <label class="btn btn-outline-primary" for="btnradio1">Veggies</label>
+
+            <input type="radio" class="btn-check" name="btnradio" id="btnradio2" autocomplete="off">
+            <label class="btn btn-outline-primary" for="btnradio2">Dairy</label>
+
+            <input type="radio" class="btn-check" name="btnradio" id="btnradio3" autocomplete="off">
+            <label class="btn btn-outline-primary" for="btnradio3">Fruits</label>
+        </div>
+        <hr>
+        <h4>Price ▼</h4>
+        <div>
+            <div class="btn-group" role="group" aria-label="Basic radio toggle button group">
+            <input type="radio" class="btn-check" name="btnradio" id="btnradio1" autocomplete="off" checked>
+            <label class="btn btn-outline-primary" for="btnradio1">£0 - £5</label>
+
+            <input type="radio" class="btn-check" name="btnradio" id="btnradio2" autocomplete="off">
+            <label class="btn btn-outline-primary" for="btnradio2">£5 - £10</label>
+
+            <input type="radio" class="btn-check" name="btnradio" id="btnradio3" autocomplete="off">
+            <label class="btn btn-outline-primary" for="btnradio3">£10+</label>
+        </div>
+
+    </aside>
+
+    <section style="flex: 1;">
+        <div class="wireframe-card">
+            <h2>All Products</h2>
+            
+            {% for p in products %}
+            <div class="wireframe-card flex-layout" style="align-items: center; margin-bottom:10px;">
+
+                <div style="width:150px; height:100px; background:#ccc; border-radius:8px; overflow:hidden; display:flex; align-items:center; justify-content:center;">
+    
+                    {% if p.name == "Fresh Veggie" %}
+                        <img src="{{ url_for('static', filename='uploads/fresh-veggies.jpg') }}" 
+                            alt="{{ p.name }}" style="width:100%; height:100%; object-fit:cover;"> <!-- https://truecalifoods.com/cdn/shop/articles/Fruits_Veggies.jpg?v=1686879157 -->
+
+                    {% elif p.name == "Cold Pressed Juice" %}
+                        <img src="{{ url_for('static', filename='uploads/cold-pressed-juice.jpg') }}" 
+                            alt="{{ p.name }}" style="width:100%; height:100%; object-fit:cover;"> <!-- https://thegardeneatery.co.uk/cdn/shop/articles/IMG_5584.jpg?v=1678096810 -->
+
+                    {% elif p.name == "Frozen Veggie Medley" %}
+                        <img src="{{ url_for('static', filename='uploads/medleys.jpg') }}" 
+                            alt="{{ p.name }}" style="width:100%; height:100%; object-fit:cover;"> <!-- https://www.taylorfarms.com/wp-content/uploads/2022/10/Vegetable-Medley-Simplified-1-1200x1564.webp -->
+
+                    {% elif p.name == "V8 Juice" %}
+                        <img src="{{ url_for('static', filename='uploads/v8_juice.jpg') }}" 
+                            alt="{{ p.name }}" style="width:100%; height:100%; object-fit:cover;"> <!-- https://www.foodrepublic.com/img/gallery/how-to-doctor-up-v8-tomato-juice-for-a-stunning-flavor-boost/l-intro-1701680593.jpg -->
+
+                    {% elif p.name == "Root Vegetable Chips" %}
+                        <img src="{{ url_for('static', filename='uploads/vegetable_chips.jpg') }}" 
+                            alt="{{ p.name }}" style="width:100%; height:100%; object-fit:cover;"> <!-- https://ohmyveggies.com/wp-content/uploads/2014/02/baked_root_vegetable_chips_buttermilk_parsley_dipping_sauce_4-500x400.jpg -->
+
+                    {% elif p.name == "Pickled Vegetables" %}
+                        <img src="{{ url_for('static', filename='uploads/pickled_vegetable.jpg') }}" 
+                            alt="{{ p.name }}" style="width:100%; height:100%; object-fit:cover;"> <!-- https://hips.hearstapps.com/hmg-prod/images/pickled-vegetables-64356b8fbe6b6.jpg?crop=1.00xw:0.751xh;0,0.128xh&resize=1200:* -->
+
+                    {% elif p.name == "Fresh Range Eggs" %}
+                        <img src="{{ url_for('static', filename='uploads/fresh-range-eggs.jpg') }}" 
+                            alt="{{ p.name }}" style="width:100%; height:100%; object-fit:cover;"> <!-- https://thefreshdelivery.co.uk/cdn/shop/products/eggs1_1800x1800.jpg?v=1752549737 -->
+
+                    {% elif p.name == "Fruit Basket" %}
+                        <img src="{{ url_for('static', filename='uploads/fruit-basket.jpg') }}" 
+                            alt="{{ p.name }}" style="width:100%; height:100%; object-fit:cover;"> <!-- https://ripe.london/wp-content/uploads/2021/08/deluxe-fruit-basket.jpeg -->
+
+                    {% elif p.name == "Greek Yogurt" %}
+                        <img src="{{ url_for('static', filename='uploads/greek_yogurt.jpg') }}" 
+                            alt="{{ p.name }}" style="width:100%; height:100%; object-fit:cover;"> <!-- https://www.abelandcole.co.uk/media/1893_53544_m.jpg -->
+
+                    {% elif p.name == "Kefir" %}
+                        <img src="{{ url_for('static', filename='uploads/kefir.jpg') }}" 
+                            alt="{{ p.name }}" style="width:100%; height:100%; object-fit:cover;"> <!-- https://www.grahamsfamilydairy.com/wp-content/uploads/2021/04/105778-004-GFD-Web-Hay-Farm-Kefir-Natural-585x423-2.jpg -->
+
+                    {% else %}
+                        <span style="color:#666; font-size:12px;">No Image Found</span>
+                    {% endif %}
+                </div>
+
+                <div style="flex:1; padding: 0 15px;">
+                    <h3>{{ p.name }}</h3>
+                    <p style="font-weight:bold;">£{{ '%.2f' % p.price }}</p>
+                    <p>{{ p.status if p.status else 'In Stock' }}</p>
+                </div>
+
+                <div>
+                    {% if p.status == "In Stock" %}
+                        <a href="{{ url_for('add_to_cart', product_id=p.id) }}" class="btn-primary">Add to Cart</a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+            
+        </div>
+    </section>
+
+    <aside class="cart-summary">
+        <h3>Your Cart</h3>
+        <ul>
+            {% for id, qty in cart.items() %}
+                {% for p in products %}
+                    {% if p.id|string == id %}
+                        <li>{{ p.name }} x {{ qty }} - £{{ '%.2f' % (p.price * qty) }}</li>
+                    {% endif %}
+                {% endfor %}
+            {% endfor %}
+        </ul>
+        <p><strong>Total: £{{ '%.2f' % total }}</strong></p>
+
+        {% if cart %}
+            <a href="{{ url_for('cart_page') }}" class="btn-primary">View Cart</a>
+            <a href="{{ url_for('checkout') }}" class="btn-primary" style="margin-top:10px; display:block;">Checkout</a>
+        {% else %}
+            <p>Cart is empty</p>
+        {% endif %}
+    </aside>
+</div>
+{% endblock %}

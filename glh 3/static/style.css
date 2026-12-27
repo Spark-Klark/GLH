@@ -1,0 +1,83 @@
+/* GENERAL */
+body { font-family: Arial, sans-serif; margin: 0; padding: 0; background:#F1F0EF; color:#24321F; }
+a { text-decoration: none; color: inherit; transition: 0.3s; }
+.container { width: 90%; margin: 0 auto; }
+
+/* HEADER */
+.header { 
+    background: #24321F;  /* Dark green */
+    padding: 10px 0; 
+    color: #FFFFFF;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    margin-bottom: 0;
+}
+.header .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.header .logo {
+    font-size: 2rem;
+    color: #FFFFFF;
+    font-weight: bold;
+}
+.nav-links a {
+    color: #FFFFFF;
+    margin-left: 20px;
+    font-weight: 500;
+    padding: 5px 10px;
+}
+.nav-links a:hover {
+    background: #445D14;  /* Lighter green */
+    border-radius: 5px;
+}
+
+/* FLEX LAYOUT FOR CONTENT */
+.flex-layout { display: flex; gap: 20px; flex-wrap: wrap; }
+.sidebar { flex: 0.25; background:#F1F0EF; padding:15px; border-radius:8px; }
+section { flex: 1; }
+
+/* BUTTONS */
+.btn-primary { background:#445D14; color:#FFF; padding:10px 20px; border-radius:5px; display:inline-block; }
+.btn-primary:hover { background:#24321F; }
+.btn-danger { background:#761E0A; color:#FFF; padding:6px 10px; border-radius:5px; cursor:pointer; }
+
+/* TABLES */
+table { width:100%; border-collapse: collapse; background:#FFF; margin-bottom: 20px; }
+th { background:#24321F; color:#FFF; padding:10px; text-align:left; }
+td { padding:10px; border-bottom:1px solid #ddd; }
+.total-row { background:#F1F0EF; font-weight:bold; }
+
+/* CARDS */
+.card, .brown-card, .wireframe-card { background:#FFF; padding:15px; border-radius:8px; margin-bottom:20px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+
+/* CART SUMMARY */
+.cart-summary { flex:0.3; background:#F1F0EF; padding:10px; border-radius:8px; }
+
+/* JUSTIFY TEXT */
+.text-justify { text-align: justify; }
+
+.status {
+    padding: 5px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status.In-Stock {
+    background: #445D14;
+    color: white;
+}
+
+.status.Out-of-Stock {
+    background: #F1C40F;
+    color: black;
+}
+
+/* RESPONSIVE */
+@media(max-width: 768px){
+    .flex-layout { flex-direction: column; }
+    .sidebar, .cart-summary { flex: 1; }
+    .nav-links { display: flex; flex-direction: column; margin-top: 10px; }
+    .nav-links a { margin:5px 0; }
+}

@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}Home - GLH{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section style="background:#445D14; color:#FFFFFF; padding:80px 5%; margin-top:20px;">
+    <div style="display:flex; align-items:center; gap:40px; flex-wrap:wrap;">
+        
+        <!-- TEXT -->
+        <div style="flex:1;">
+            <h1 style="font-size:2.5rem; margin-bottom:20px;">Welcome to Greenfield Local HUB</h1>
+            <p style="font-size:1.2rem; line-height:1.6; text-align:justify;">
+                Supporting local farmers and producers by connecting you to fresh, traceable, and sustainable products. 
+                Experience quality food while contributing to your local community and environment.
+            </p>
+
+            <a href="{{ url_for('product_catalog') }}" class="btn-primary" style="margin-top:20px; display:inline-block;">
+                Shop Now
+            </a>
+        </div>
+
+        <!-- IMAGE -->
+        <div style="flex:1; text-align:center;">
+            <img src="{{ url_for('static', filename='images/welcome.jpg') }}" 
+                 style="width:100%; max-width:450px; border-radius:10px;">
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT GLH -->
+<section id="about" style="padding:60px 5%; background:#F1F0EF; display:flex; align-items:center; gap:40px;">
+    
+    <div style="flex:1;">
+        <h2 style="color:#24321F;">About Greenfield Local HUB</h2>
+        <p style="text-align:justify; line-height:1.7;">
+            Greenfield Local HUB (GLH) is a cooperative of local farmers and food producers. 
+            Our mission is to provide a single location retail outlet for locally produced food and drink, 
+            while supporting farmers with collective marketing, product management, and traceability.
+            By choosing GLH, you support sustainable farming and enjoy the freshest seasonal produce.
+        </p>
+    </div>
+
+    <div style="flex:0.5; display:flex; justify-content:center; align-items:center;">
+        <a href="{{ url_for('about') }}" class="btn-primary">Learn More</a>
+    </div>
+
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works" style="padding:60px 5%; text-align:center;">
+    <h2 style="color:#24321F;">How GLH Works</h2>
+
+    <div style="display:flex; gap:30px; margin-top:40px; flex-wrap:wrap;">
+
+        <div style="flex:1; min-width:250px;">
+            <h3>Browse Products</h3>
+            <p style="text-align:justify;">
+                Explore locally produced food with transparent pricing and availability.
+            </p>
+        </div>
+
+        <div style="flex:1; min-width:250px;">
+            <h3>Place Orders</h3>
+            <p style="text-align:justify;">
+                Order easily for delivery or collection and track your purchases anytime.
+            </p>
+        </div>
+
+        <div style="flex:1; min-width:250px;">
+            <h3>Support Producers</h3>
+            <p style="text-align:justify;">
+                Help local farmers grow while enjoying fresh and sustainable products.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section style="background:#F1F0EF; padding:60px 5%; text-align:center;">
+    <h2 style="color:#24321F;">What Our Customers Say</h2>
+
+    <div style="display:flex; gap:30px; margin-top:40px; flex-wrap:wrap;">
+
+        <div style="flex:1; min-width:250px; background:#FFFFFF; padding:20px; border-radius:10px;">
+            <p style="font-style:italic; text-align:justify;">
+                "I love the fresh veggies from GLH. I know exactly where my food comes from!"
+            </p>
+            <strong>- Emma T.</strong>
+        </div>
+
+        <div style="flex:1; min-width:250px; background:#FFFFFF; padding:20px; border-radius:10px;">
+            <p style="font-style:italic; text-align:justify;">
+                "The platform is simple and supports local farmers. Highly recommended!"
+            </p>
+            <strong>- Liam R.</strong>
+        </div>
+
+        <div style="flex:1; min-width:250px; background:#FFFFFF; padding:20px; border-radius:10px;">
+            <p style="font-style:italic; text-align:justify;">
+                "Healthy food and great quality. I feel good buying local!"
+            </p>
+            <strong>- Sophia K.</strong>
+        </div>
+
+    </div>
+</section>
+
+<!-- LIVE LIFE SECTION -->
+
+<section style="background:#445D14; color:#FFFFFF; padding:60px 5%; text-align:center; ">
+    
+    <h2>Live Life the Local Way</h2>
+
+    <p style="max-width:800px; margin:20px auto; text-align:justify; line-height:1.6;">
+        Embrace sustainable living by choosing local products, supporting farmers, 
+        and reducing your carbon footprint. Join GLH today and make a difference.
+    </p>
+
+    <a href="{{ url_for('register') }}" class="btn-primary">Get Started</a>
+
+</section>
+{% endblock %}

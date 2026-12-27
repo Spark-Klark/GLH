@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h1>Shopping Cart</h1>
+
+    <div class="cart-table">
+        <table>
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Quantity</th>
+                    <th>Price (£)</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            {% for id, qty in cart.items() %}
+                {% for p in products %}
+                    {% if p.id|string == id %}
+                    <tr>
+                        <td>{{ p.name }}</td>
+                        <td>{{ qty }}</td>
+                        <td>{{ (p.price * qty) | round(2) }}</td>
+                        <td>
+                            <a href="/remove_from_cart/{{ p.id }}">
+                                <button class="btn-danger">Remove</button>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endif %}
+                {% endfor %}
+            {% endfor %}
+            </tbody>
+
+            <tfoot>
+                <tr class="total-row">
+                    <td colspan="2"><strong>Total</strong></td>
+                    <td colspan="2"><strong>£{{ total }}</strong></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+{% endblock %}

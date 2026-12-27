@@ -1,0 +1,40 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='css/inner_user.css') }}">
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="form-screen">
+
+    <h2 class="form-title">Login Screen</h2>
+
+    <form method="POST" action="/login" class="glh-form">
+
+        <div class="form-row">
+            <label>Role:</label>
+            <select name="role">
+                <option value="customer">Customer</option>
+                <option value="producer">Producer</option>
+                <option value="admin">Admin</option>
+            </select>
+        </div>
+
+        <div class="form-row">
+            <label>Username:</label>
+            <input type="text" name="username" required>
+        </div>
+
+        <div class="form-row">
+            <label>Password:</label>
+            <input type="password" name="password" required>
+        </div>
+
+        <button class="submit-btn" type="submit">Login</button>
+        <div style="text-align:center; margin-top:15px;">
+            <p>Don't have an account?</p>
+            <a href="{{ url_for('register') }}" class="register-link">Register Here</a>
+        </div>
+    </form>
+
+</div>
+
+{% endblock %}

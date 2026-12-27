@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}GLH{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- HEADER -->
+   <header class="header">
+        <div class="container nav">
+            <h2 class="logo">GLH</h2>
+            <nav class="nav-links">
+                <a href="/">Home</a>
+                <a href="/producer">Producers</a>
+                <a href="/product">Products</a>
+                {% if g.user %}
+                    <a href="{{ url_for('account') }}">Account ({{ g.user.username }})</a>
+                    <a href="{{ url_for('order_history') }}">Order History</a>
+                    <a href="{{ url_for('logout') }}">Logout</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}">Login / Register</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- FOOTER -->
+    <footer style="background:#761E0A; color:#FFFFFF; padding:20px; text-align:center;">
+        <p>© 2026 Greenfield Local HUB | Supporting Local Communities</p>
+    </footer>
+
+</body>
+</html>

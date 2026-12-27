@@ -1,0 +1,43 @@
+{% extends "admin/admin_base.html" %}
+
+{% block content %}
+
+<div class="header-row">
+    <h2 class="page-title">Producer</h2>
+</div>
+
+<div class="table-container">
+<table class="product-table">
+    <thead>
+        <tr>
+            <th>Category</th>
+            <th>Producer Name</th>
+            <th>Farm Name</th>
+            <th>Location</th>
+            <th>Production Method</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for p in producer %}
+        <tr>
+            <td>{{ p.category }}</td>
+            <td>{{ p.pname }}</td>
+            <td>{{ p.fname }}</td>
+            <td>{{ p.location }}</td>
+            <td>{{ p.method }}</td>
+            <td>
+                <span class="status {{ p.status|lower }}">{{ p.status }}</span>
+            </td>
+            <td>
+                <button class="edit-btn">Approve</button>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+
+{% endblock %}
